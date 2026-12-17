@@ -67,7 +67,7 @@ func drawYearImage(c []sc.SimpleColor, freq []int, shouldHighlight bool) bytes.B
 				s = sc.FromHexString("#FF0000")
 			}
 		}
-		canvas.Square(2*squareLength+width/(len(c)/7+1)*(i/7)+squareLength*2, squareLength/2+height/7*(i%7), squareLength, fmt.Sprintf("fill:%s; value:%d", s.ToHex(), freq[i]))
+		canvas.Square(squareLength*4+squareLength*2*(i/7), squareLength/2+height/7*(i%7), squareLength, fmt.Sprintf("fill:%s; value:%d", s.ToHex(), freq[i]))
 	}
 	canvas.End()
 	sbw.Flush()
