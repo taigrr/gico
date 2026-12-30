@@ -46,9 +46,10 @@ func commitRowsForDay(commits [][]types.Commit, yearDay int) []table.Row {
 func (m CommitLog) Update(msg tea.Msg) (CommitLog, tea.Cmd) {
 	switch msg := msg.(type) {
 	case tea.KeyPressMsg:
-		switch msg.String() {
-		case "j", "k", "b", "n", "pgdown", "pgup":
-		default:
+		bindings := m.Table.KeyMap
+		if !key.Matches(msg, bindings.LineUp, bindings.LineDown,
+			bindings.PageUp, bindings.PageDown, bindings.HalfPageUp,
+			bindings.HalfPageDown, bindings.GotoTop, bindings.GotoBottom) {
 			mr := commits.RepoSet(m.Repos)
 			cis, _ := mr.GetRepoCommits(m.Year, m.Authors)
 			m.Commits = cis
